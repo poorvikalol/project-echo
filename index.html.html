@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<!-- saved from url=(0122)file:///C:/Users/ADMIN/Documents/ECHO%20%E2%80%94%20Design%20Thinking%20&%20Innovation%20Seminar%20(Master%20Edition).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECHO — Design Thinking &amp; Innovation Seminar (Master Edition)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #060913;
+      color: #f8fafc;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Ambient animated mesh background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
+                  #060913;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .slide-viewport {
+      perspective: 1200px;
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: rotateY(-4deg) scale(0.96) translateY(20px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: rotateY(0deg) scale(1) translateY(0);
+    }
+
+    /* Staggered smooth reveal */
+    .slide.active .stagger-1 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+    .slide.active .stagger-2 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+    .slide.active .stagger-3 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+    .slide.active .stagger-4 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 44px -4px rgba(99, 102, 241, 0.18);
+    }
+
+    .condensed-display { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.025em; font-weight: 400; }
+
+    .gradient-hero {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 40%, #c084fc 70%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .echo-ring {
+      animation: echoRing 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes echoRing {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.08); }
+    }
+
+    /* Full-canvas cinematic polish */
+    .ambient-bg::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(148,163,184,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.035) 1px, transparent 1px);
+      background-size: 52px 52px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 82%);
+      animation: gridDrift 24s linear infinite;
+    }
+    .ambient-bg::after {
+      content: ""; position: absolute; inset: -15%;
+      background: conic-gradient(from 0deg at 50% 50%, transparent 0 68%, rgba(99,102,241,.08), transparent 78% 100%);
+      filter: blur(42px); animation: slowOrbit 34s linear infinite;
+    }
+    @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 52px 52px; } }
+    @keyframes slowOrbit { to { transform: rotate(360deg); } }
+    @keyframes glowBreath { 0%,100% { box-shadow: 0 18px 55px rgba(79,70,229,.10), inset 0 0 30px rgba(56,189,248,.025); } 50% { box-shadow: 0 22px 70px rgba(139,92,246,.22), inset 0 0 50px rgba(56,189,248,.05); } }
+    @keyframes revealPop { from { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(5px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+    @keyframes accentSweep { 0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; } 20% { opacity: .55; } 65%,100% { transform: translateX(220%) skewX(-18deg); opacity: 0; } }
+    @keyframes floatSlow { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-12px,0); } }
+    .slide { border-radius: 24px; animation: glowBreath 8s ease-in-out infinite; }
+    .slide.active { animation: revealPop .58s cubic-bezier(.2,.8,.2,1) both, glowBreath 8s ease-in-out infinite .58s; }
+    .slide.active::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(110deg, transparent 15%, rgba(255,255,255,.035) 48%, transparent 65%); transform: translateX(-120%); animation: accentSweep 1.5s ease-out .15s both; }
+    .slide h2 { font-size: clamp(2rem, 3.2vw, 3.35rem) !important; line-height: 1.08 !important; }
+    .slide h3 { font-size: clamp(1.15rem, 1.65vw, 1.65rem) !important; }
+    .slide p { font-size: clamp(.92rem, 1.12vw, 1.12rem); line-height: 1.55; }
+    .slide li { font-size: clamp(.88rem, 1.02vw, 1.04rem); line-height: 1.5; }
+    .slide .glass-card, .slide [class*="rounded-xl"], .slide [class*="rounded-2xl"] { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+    .slide .glass-card:hover, .slide [class*="rounded-xl"]:hover, .slide [class*="rounded-2xl"]:hover { transform: translateY(-3px); box-shadow: 0 15px 42px rgba(56,189,248,.09); }
+    .slide .stagger-1, .slide .stagger-2, .slide .stagger-3, .slide .stagger-4 { animation-duration: .72s !important; }
+    .slide[data-slide="1"] h1 { text-shadow: 0 0 36px rgba(129,140,248,.16); }
+    .slide[data-slide="1"] h1 span { display: inline-block; animation: floatSlow 5s ease-in-out infinite; }
+    .slide[data-slide="1"]::before { content: ""; position: absolute; width: 42%; height: 1px; top: 22%; left: 29%; background: linear-gradient(90deg, transparent, rgba(129,140,248,.6), rgba(56,189,248,.55), transparent); filter: blur(.3px); }
+    .slide[data-slide="1"] .gradient-hero { background-size: 220% 220%; animation: gradientShift 6s ease infinite; }
+    @keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+
+    /* ECHO — high-impact visual pass */
+    :root { --echo-cyan:#22d3ee; --echo-blue:#60a5fa; --echo-violet:#a78bfa; --echo-pink:#f472b6; --echo-lime:#a3e635; }
+    .ambient-bg { background:
+      radial-gradient(ellipse at 10% 12%, rgba(34,211,238,.16), transparent 33%),
+      radial-gradient(ellipse at 88% 18%, rgba(167,139,250,.18), transparent 34%),
+      radial-gradient(ellipse at 72% 88%, rgba(244,114,182,.12), transparent 32%),
+      radial-gradient(ellipse at 35% 78%, rgba(96,165,250,.12), transparent 35%), #030611; }
+    .ambient-bg::before { background-size: 44px 44px; opacity:.75; }
+    .ambient-bg::after { background: conic-gradient(from 15deg, transparent 0 30%, rgba(34,211,238,.11), rgba(167,139,250,.10), transparent 58% 100%); filter:blur(55px); }
+    .slide { border-radius: 26px !important; border-color: rgba(129,140,248,.22) !important; background: linear-gradient(135deg, rgba(10,16,34,.94), rgba(8,14,29,.83) 55%, rgba(8,20,38,.94)) !important; box-shadow: 0 25px 80px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.035); }
+    .slide::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; opacity:.48; background: radial-gradient(circle at var(--mx,50%) var(--my,45%), rgba(56,189,248,.10), transparent 36%); }
+    .slide::after { border-radius:inherit; }
+    .slide.active { animation: echoEnter .72s cubic-bezier(.18,.82,.2,1) both, borderEcho 9s ease-in-out infinite .72s !important; }
+    @keyframes echoEnter { 0% { opacity:0; transform:translateY(22px) scale(.975); filter:blur(8px); } 65% { opacity:1; transform:translateY(-2px) scale(1.003); filter:blur(0); } 100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+    @keyframes borderEcho { 0%,100% { box-shadow:0 25px 80px rgba(0,0,0,.42), 0 0 0 1px rgba(99,102,241,.14), inset 0 1px rgba(255,255,255,.035); } 50% { box-shadow:0 25px 90px rgba(34,211,238,.08), 0 0 0 1px rgba(34,211,238,.22), inset 0 1px rgba(255,255,255,.045); } }
+    .slide h2 { font-size:clamp(2.35rem,4vw,4.15rem) !important; letter-spacing:-.035em; text-wrap:balance; }
+    .slide h2::after { content:""; display:block; width:clamp(70px,9vw,130px); height:3px; margin-top:13px; border-radius:4px; background:linear-gradient(90deg,var(--echo-cyan),var(--echo-violet),var(--echo-pink)); box-shadow:0 0 18px rgba(96,165,250,.45); }
+    .slide h3 { font-size:clamp(1.25rem,1.9vw,1.9rem) !important; letter-spacing:-.02em; }
+    .slide p, .slide li { font-size:clamp(1rem,1.25vw,1.22rem); line-height:1.62; }
+    .slide .glass-card, .slide [class*="rounded-xl"], .slide [class*="rounded-2xl"] { border-color:rgba(148,163,184,.14); background-color:rgba(15,23,42,.65); }
+    .slide .glass-card:hover, .slide [class*="rounded-xl"]:hover, .slide [class*="rounded-2xl"]:hover { border-color:rgba(34,211,238,.38); transform:translateY(-5px) scale(1.008); box-shadow:0 18px 50px rgba(34,211,238,.10),0 0 24px rgba(167,139,250,.07); }
+    .slide [class*="text-5xl"], .slide [class*="text-6xl"], .slide [class*="text-7xl"] { text-shadow:0 0 30px rgba(96,165,250,.13); }
+    .gradient-hero { background:linear-gradient(100deg,#22d3ee 0%,#60a5fa 24%,#818cf8 45%,#c084fc 67%,#f472b6 88%,#22d3ee 100%); background-size:260% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 22px rgba(167,139,250,.2)); animation:echoGradient 7s ease-in-out infinite; }
+    @keyframes echoGradient { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+    .slide[data-slide="1"] { background:radial-gradient(ellipse at 50% 45%,rgba(34,211,238,.09),transparent 45%),linear-gradient(135deg,rgba(6,10,25,.97),rgba(12,15,35,.93),rgba(4,15,29,.97)) !important; }
+    .slide[data-slide="1"]::after { content:""; position:absolute; width:min(70vw,850px); aspect-ratio:1; border:1px solid rgba(129,140,248,.13); border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 42px rgba(129,140,248,.025),0 0 0 100px rgba(34,211,238,.02), inset 0 0 70px rgba(34,211,238,.035); animation:orbitHalo 24s linear infinite; pointer-events:none; }
+    @keyframes orbitHalo { to { transform:translate(-50%,-50%) rotate(360deg); } }
+    .slide[data-slide="1"] h1 { font-size:clamp(6rem,13.2vw,13.8rem) !important; line-height:.92 !important; letter-spacing:-.025em; margin-bottom:1.1rem; position:relative; z-index:1; text-shadow:0 8px 50px rgba(96,165,250,.15); }
+    .slide[data-slide="1"] h1 span { animation:echoFloat 4.8s ease-in-out infinite, echoGradient 7s ease-in-out infinite; }
+    @keyframes echoFloat { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-8px) scale(1.015); } }
+    .slide[data-slide="1"] p { max-width:80vw; position:relative; z-index:1; }
+    .slide[data-slide="1"] .stagger-1 { box-shadow:0 0 25px rgba(99,102,241,.1); border-color:rgba(34,211,238,.2); }
+    .slide[data-slide="1"] .stagger-3 { animation-delay:.35s; }
+    .slide[data-slide="18"] h2 { font-size:clamp(3rem,5vw,5.4rem) !important; }
+    /* Animated accent bars and visual rhythm */
+    .slide .border-b { border-image:linear-gradient(90deg,rgba(34,211,238,.35),rgba(167,139,250,.18),transparent) 1; }
+    .slide .animate-echo { filter:drop-shadow(0 0 8px currentColor); }
+    #slideIndicator { font-size:11px !important; letter-spacing:.08em; border-color:rgba(34,211,238,.24) !important; color:#a5f3fc !important; box-shadow:0 0 22px rgba(34,211,238,.08); }
+    @media(max-width:900px) { .slide h2 {font-size:clamp(1.8rem,5vw,2.8rem) !important;} .slide[data-slide="1"] h1 {font-size:clamp(4.5rem,16vw,8rem) !important;} .slide {padding:1.25rem !important;} }
+    @media(prefers-reduced-motion:reduce) { .slide[data-slide="1"]::after { animation:none; } }
+
+    /* Laser pointer styling */
+    #laserPointer {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: #ef4444;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 12px 4px #ef4444, 0 0 24px 8px rgba(239, 68, 68, 0.6);
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      display: none;
+      transition: opacity 0.1s ease;
+    }
+
+    /* Overview Grid Modal */
+    #overviewModal.show {
+      display: grid !important;
+    }
+  
+
+    /* =========================================================
+       ECHO / SIGNAL THEORY — ART-DIRECTION PASS
+       Editorial keynote, data-as-art, and restrained motion.
+       ========================================================= */
+    :root { --ink:#03050b; --paper:#f4f6f8; --cyan:#4df3ff; --acid:#d7ff42; --violet:#8b5cf6; --pink:#ff4f9a; --line:rgba(255,255,255,.13); }
+    body { font-family:'Space Grotesk',sans-serif !important; background:#02040a !important; }
+    .ambient-bg { background:radial-gradient(ellipse at 5% 15%,rgba(77,243,255,.14),transparent 26%),radial-gradient(ellipse at 92% 10%,rgba(139,92,246,.16),transparent 30%),radial-gradient(ellipse at 70% 100%,rgba(255,79,154,.11),transparent 27%),#02040a !important; }
+    .ambient-bg::before { background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) !important; background-size:36px 36px !important; mask-image:radial-gradient(ellipse at center,black 10%,transparent 80%) !important; }
+    .ambient-bg::after { opacity:.7; filter:blur(68px) !important; animation:signalOrbit 50s linear infinite !important; }
+    @keyframes signalOrbit { to { transform:rotate(360deg) scale(1.08); } }
+    main { padding:clamp(8px,1.2vw,20px) !important; }
+    main > div { max-height:100vh !important; }
+    .slide { border-radius:0 !important; border:1px solid rgba(255,255,255,.075) !important; background:linear-gradient(115deg,rgba(5,9,18,.97),rgba(8,10,22,.93) 55%,rgba(4,11,18,.96)) !important; box-shadow:0 20px 80px rgba(0,0,0,.55) !important; padding:clamp(24px,3.5vw,58px) !important; overflow:hidden; isolation:isolate; }
+    .slide::before { z-index:-1; background:radial-gradient(circle at var(--mx,65%) var(--my,42%),rgba(77,243,255,.10),transparent 31%),linear-gradient(135deg,transparent 50%,rgba(255,255,255,.018)); }
+    .slide::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.45; background:linear-gradient(110deg,transparent 0 48%,rgba(255,255,255,.035) 50%,transparent 53%); transform:translateX(-120%); animation:scanReveal 1.25s cubic-bezier(.16,.7,.3,1) both; }
+    @keyframes scanReveal { to { transform:translateX(120%); } }
+    .slide.active { animation:slideInSignal .65s cubic-bezier(.16,.8,.25,1) both !important; }
+    @keyframes slideInSignal { 0%{opacity:0;transform:translateY(18px) scale(.988);filter:blur(6px)} 100%{opacity:1;transform:none;filter:none} }
+    .slide h2 { font-family:'Space Grotesk',sans-serif !important; font-weight:700 !important; font-size:clamp(2.1rem,4vw,4.3rem) !important; letter-spacing:-.065em !important; line-height:.99 !important; max-width:90%; text-wrap:balance; margin-bottom:clamp(12px,1.3vw,20px) !important; }
+    .slide h2::after { content:''; display:block; width:70px; height:3px; margin-top:16px; background:linear-gradient(90deg,var(--acid),var(--cyan)); box-shadow:0 0 18px rgba(77,243,255,.5); }
+    .slide h3 { font-family:'Space Grotesk',sans-serif !important; font-size:clamp(1.15rem,1.75vw,1.8rem) !important; font-weight:700 !important; letter-spacing:-.035em !important; }
+    .slide p,.slide li { font-size:clamp(.96rem,1.17vw,1.2rem) !important; line-height:1.48 !important; }
+    .slide span.font-mono,.slide .font-mono { font-family:'IBM Plex Mono',monospace !important; }
+    .slide .glass-card,.slide [class*='rounded-xl'],.slide [class*='rounded-2xl'] { border-radius:12px !important; border-color:rgba(255,255,255,.11) !important; background-color:rgba(13,18,30,.74) !important; box-shadow:0 12px 35px rgba(0,0,0,.24); }
+    .slide .glass-card:hover,.slide [class*='rounded-xl']:hover,.slide [class*='rounded-2xl']:hover { transform:translateY(-4px) !important; border-color:rgba(77,243,255,.38) !important; box-shadow:0 20px 50px rgba(77,243,255,.09),0 0 0 1px rgba(77,243,255,.07) !important; }
+    .slide [class*='text-cyan-'],.slide [class*='text-indigo-'] { color:var(--cyan) !important; }
+    .slide [class*='text-amber-'] { color:var(--acid) !important; }
+    .gradient-hero { background:linear-gradient(105deg,var(--cyan),#4f8cff 25%,#9b6bff 53%,var(--pink) 78%,var(--acid)) !important; background-size:260% 100% !important; -webkit-background-clip:text !important; background-clip:text !important; animation:chromatic 8s ease-in-out infinite !important; }
+    @keyframes chromatic { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    .slide [class*='text-6xl'],.slide [class*='text-7xl'],.slide [class*='text-8xl'] { font-family:'Anton',Impact,sans-serif !important; letter-spacing:-.035em; line-height:.9 !important; }
+    .slide [class*='bg-gradient-to'] { background-size:180% 180%; animation:gradientDrift 8s ease infinite; }
+    @keyframes gradientDrift { 0%,100%{background-position:0% 0%} 50%{background-position:100% 100%} }
+    #slideIndicator { bottom:14px !important; right:16px !important; background:rgba(3,5,11,.72) !important; border:1px solid rgba(77,243,255,.22) !important; color:rgba(77,243,255,.8) !important; font:11px 'IBM Plex Mono',monospace !important; letter-spacing:.12em; }
+    /* Cover: typography becomes the artwork */
+    .slide[data-slide='1'] { border:0 !important; background:radial-gradient(ellipse at 48% 52%,rgba(77,243,255,.11),transparent 34%),linear-gradient(120deg,#03050b,#080817 55%,#030a10) !important; }
+    .slide[data-slide='1'] h1 { font-family:'Anton',Impact,sans-serif !important; font-size:clamp(6.2rem,15.8vw,17rem) !important; line-height:.78 !important; letter-spacing:-.045em !important; margin:0 0 2.2vh !important; position:relative; z-index:2; }
+    .slide[data-slide='1'] h1 span { animation:floatTitle 5.4s ease-in-out infinite,chromatic 8s ease infinite !important; }
+    @keyframes floatTitle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    .slide[data-slide='1']::after { content:'◌'; font-size:min(66vw,75vh); font-family:Arial,sans-serif; line-height:1; position:absolute; top:48%; left:50%; transform:translate(-50%,-50%); color:transparent; -webkit-text-stroke:1px rgba(77,243,255,.1); text-shadow:0 0 70px rgba(139,92,246,.09); animation:echoPulse 9s ease-in-out infinite; opacity:.8; }
+    @keyframes echoPulse { 0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.45} 50%{transform:translate(-50%,-50%) scale(1.04);opacity:.8} }
+    .slide[data-slide='1'] h1,.slide[data-slide='1'] p,.slide[data-slide='1'] .stagger-1 { z-index:2; position:relative; }
+    .slide[data-slide='1'] .stagger-1 { background:rgba(3,5,11,.55) !important; border:1px solid rgba(77,243,255,.22) !important; backdrop-filter:blur(12px); letter-spacing:.18em; }
+    .slide[data-slide='1'] p:first-of-type { font-size:clamp(1.25rem,2.15vw,2.2rem) !important; max-width:82vw; }
+    .slide[data-slide='1'] p:last-of-type { max-width:66vw; color:#9aa6b9 !important; }
+    /* Distinct visual signatures per chapter */
+    .slide[data-slide='2'] { background:linear-gradient(90deg,rgba(45,8,18,.42),transparent 49%,rgba(4,22,35,.48)),#050710 !important; }
+    .slide[data-slide='2']::before { background:linear-gradient(90deg,rgba(255,70,100,.12) 0 49.5%,transparent 49.5% 50.5%,rgba(77,243,255,.11) 50.5%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.06),transparent 42%); }
+    .slide[data-slide='3']::before { background:radial-gradient(circle at 86% 16%,rgba(215,255,66,.13),transparent 32%),radial-gradient(circle at 15% 90%,rgba(77,243,255,.08),transparent 35%); }
+    .slide[data-slide='3'] [class*='text-5xl'],.slide[data-slide='3'] [class*='text-6xl'] { color:var(--acid) !important; text-shadow:0 0 32px rgba(215,255,66,.18); }
+    .slide[data-slide='4']::before { background:radial-gradient(circle at 20% 45%,rgba(255,79,154,.12),transparent 30%),radial-gradient(circle at 78% 45%,rgba(77,243,255,.11),transparent 30%); }
+    .slide[data-slide='5']::before { background:repeating-linear-gradient(135deg,transparent 0 20px,rgba(255,255,255,.015) 20px 21px),radial-gradient(circle at 90% 10%,rgba(139,92,246,.16),transparent 32%); }
+    .slide[data-slide='6']::before { background:radial-gradient(ellipse at 50% 82%,rgba(215,255,66,.11),transparent 45%); }
+    .slide[data-slide='7'] { background:linear-gradient(110deg,rgba(4,12,18,.98),rgba(6,9,20,.96)) !important; }
+    .slide[data-slide='7']::before { background:radial-gradient(circle at 80% 45%,rgba(77,243,255,.12),transparent 38%); }
+    .slide[data-slide='8']::before { background:linear-gradient(90deg,rgba(77,243,255,.06),transparent 18% 82%,rgba(255,79,154,.07)); }
+    .slide[data-slide='9'] { background:radial-gradient(ellipse at 75% 75%,rgba(139,92,246,.12),transparent 40%),#050710 !important; }
+    .slide[data-slide='10']::before { background:radial-gradient(circle at 18% 60%,rgba(255,79,154,.09),transparent 32%),radial-gradient(circle at 80% 55%,rgba(215,255,66,.13),transparent 34%); }
+    .slide[data-slide='11']::before { background:radial-gradient(circle at 50% 48%,rgba(77,243,255,.12),transparent 40%); }
+    .slide[data-slide='12'] { background:linear-gradient(120deg,rgba(8,5,20,.96),rgba(3,13,20,.97)) !important; }
+    .slide[data-slide='13'] { background:radial-gradient(ellipse at 70% 48%,rgba(77,243,255,.1),transparent 35%),#04070d !important; }
+    .slide[data-slide='14']::before { background:radial-gradient(circle at 90% 85%,rgba(215,255,66,.1),transparent 32%); }
+    .slide[data-slide='15'] { background:linear-gradient(90deg,rgba(255,79,154,.09),transparent 50%,rgba(215,255,66,.11)),#04070d !important; }
+    .slide[data-slide='15'] [class*='text-emerald-'] { color:var(--acid) !important; }
+    .slide[data-slide='16']::before { background:linear-gradient(90deg,rgba(77,243,255,.05),rgba(139,92,246,.06),rgba(215,255,66,.07)); }
+    .slide[data-slide='17']::before { background:radial-gradient(circle at 50% 50%,rgba(255,79,154,.09),transparent 44%); }
+    .slide[data-slide='18'] { border:0 !important; background:radial-gradient(ellipse at center,rgba(77,243,255,.12),transparent 42%),#03050b !important; }
+    .slide[data-slide='18'] h2 { font-family:'Anton',Impact,sans-serif !important; font-size:clamp(3.8rem,7vw,8rem) !important; line-height:.9 !important; letter-spacing:-.025em !important; }
+    .slide[data-slide='18'] h2::after { width:clamp(100px,20vw,240px); height:5px; }
+    @media(max-width:900px) { .slide {padding:20px !important;} .slide h2 {font-size:clamp(1.7rem,6vw,2.6rem) !important;} .slide[data-slide='1'] h1 {font-size:clamp(4.5rem,19vw,8.5rem) !important;} }
+    @media(prefers-reduced-motion:reduce) { .slide,.slide::after,.ambient-bg::after,.gradient-hero {animation:none !important;} }
+
+  
+    /* Ghost typography: each chapter carries a unique visual motif. */
+    .slide[data-slide='2']::before,.slide[data-slide='3']::before,.slide[data-slide='4']::before,.slide[data-slide='5']::before,.slide[data-slide='6']::before,.slide[data-slide='7']::before,.slide[data-slide='8']::before,.slide[data-slide='9']::before,.slide[data-slide='10']::before,.slide[data-slide='11']::before,.slide[data-slide='12']::before,.slide[data-slide='13']::before,.slide[data-slide='14']::before,.slide[data-slide='15']::before,.slide[data-slide='16']::before,.slide[data-slide='17']::before,.slide[data-slide='18']::before { position:absolute !important; inset:0 !important; pointer-events:none !important; display:flex !important; align-items:flex-start !important; justify-content:flex-end !important; padding:2.5vh 3vw !important; font-family:'Anton',Impact,sans-serif !important; font-size:clamp(7rem,19vw,22rem) !important; line-height:.8 !important; letter-spacing:-.04em !important; color:rgba(255,255,255,.035) !important; white-space:nowrap !important; z-index:-1 !important; }
+    .slide[data-slide='2']::before { content:'SILENCE' !important; }
+    .slide[data-slide='3']::before { content:'88.5' !important; color:rgba(215,255,66,.055) !important; }
+    .slide[data-slide='4']::before { content:'VOICES' !important; }
+    .slide[data-slide='5']::before { content:'FEAR' !important; }
+    .slide[data-slide='6']::before { content:'WHY?' !important; }
+    .slide[data-slide='7']::before { content:'HARI' !important; }
+    .slide[data-slide='8']::before { content:'20:00' !important; color:rgba(77,243,255,.045) !important; }
+    .slide[data-slide='9']::before { content:'HOW?' !important; }
+    .slide[data-slide='10']::before { content:'IDEAS' !important; }
+    .slide[data-slide='11']::before { content:'SIGNAL' !important; color:rgba(77,243,255,.045) !important; }
+    .slide[data-slide='12']::before { content:'TAP' !important; }
+    .slide[data-slide='13']::before { content:'74%' !important; color:rgba(77,243,255,.045) !important; }
+    .slide[data-slide='14']::before { content:'SAFE' !important; }
+    .slide[data-slide='15']::before { content:'82.1' !important; color:rgba(215,255,66,.055) !important; }
+    .slide[data-slide='16']::before { content:'NEXT' !important; }
+    .slide[data-slide='17']::before { content:'WHY ECHO' !important; }
+    .slide[data-slide='18']::before { content:'ECHO' !important; color:rgba(77,243,255,.04) !important; }
+
+  </style>
+  
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-bottom-12{bottom:-3rem}.-bottom-32{bottom:-8rem}.-left-12{left:-3rem}.-left-32{left:-8rem}.-right-12{right:-3rem}.-right-32{right:-8rem}.-top-12{top:-3rem}.-top-32{top:-8rem}.bottom-1\/4{bottom:25%}.bottom-4{bottom:1rem}.left-1\/2{left:50%}.left-1\/4{left:25%}.right-1\/4{right:25%}.right-5{right:1.25rem}.top-1\/2{top:50%}.top-1\/4{top:25%}.z-0{z-index:0}.z-10{z-index:10}.z-40{z-index:40}.col-span-4{grid-column:span 4 / span 4}.col-span-5{grid-column:span 5 / span 5}.col-span-7{grid-column:span 7 / span 7}.col-span-8{grid-column:span 8 / span 8}.mx-2{margin-left:0.5rem;margin-right:0.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-24{height:6rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-40{height:10rem}.h-96{height:24rem}.h-\[380px\]{height:380px}.h-\[520px\]{height:520px}.h-\[650px\]{height:650px}.h-\[720px\]{height:720px}.h-auto{height:auto}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[98vh\]{max-height:98vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-3{width:0.75rem}.w-40{width:10rem}.w-64{width:16rem}.w-96{width:24rem}.w-\[520px\]{width:520px}.w-\[650px\]{width:650px}.w-\[720px\]{width:720px}.w-full{width:100%}.w-screen{width:100vw}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-none{max-width:none}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-90{--tw-rotate:-90deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-\[36px\]{border-radius:36px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500\/15{border-color:rgb(245 158 11 / 0.15)}.border-amber-500\/20{border-color:rgb(245 158 11 / 0.2)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-blue-500\/20{border-color:rgb(59 130 246 / 0.2)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-500\/15{border-color:rgb(6 182 212 / 0.15)}.border-cyan-500\/20{border-color:rgb(6 182 212 / 0.2)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-cyan-500\/50{border-color:rgb(6 182 212 / 0.5)}.border-emerald-500\/20{border-color:rgb(16 185 129 / 0.2)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-indigo-500\/20{border-color:rgb(99 102 241 / 0.2)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-indigo-500\/50{border-color:rgb(99 102 241 / 0.5)}.border-purple-500\/40{border-color:rgb(168 85 247 / 0.4)}.border-red-500\/20{border-color:rgb(239 68 68 / 0.2)}.border-red-500\/30{border-color:rgb(239 68 68 / 0.3)}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/50{border-color:rgb(30 41 59 / 0.5)}.border-slate-800\/60{border-color:rgb(30 41 59 / 0.6)}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-yellow-500\/20{border-color:rgb(234 179 8 / 0.2)}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-blue-500\/10{background-color:rgb(59 130 246 / 0.1)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-400\/40{background-color:rgb(34 211 238 / 0.4)}.bg-cyan-400\/80{background-color:rgb(34 211 238 / 0.8)}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-cyan-950{--tw-bg-opacity:1;background-color:rgb(8 51 68 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-indigo-400\/40{background-color:rgb(129 140 248 / 0.4)}.bg-indigo-500\/10{background-color:rgb(99 102 241 / 0.1)}.bg-indigo-500\/20{background-color:rgb(99 102 241 / 0.2)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-950\/50{background-color:rgb(30 27 75 / 0.5)}.bg-purple-500\/10{background-color:rgb(168 85 247 / 0.1)}.bg-red-500\/10{background-color:rgb(239 68 68 / 0.1)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/40{background-color:rgb(2 6 23 / 0.4)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-yellow-500\/10{background-color:rgb(234 179 8 / 0.1)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500\/10{--tw-gradient-from:rgb(6 182 212 / 0.1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-950\/70{--tw-gradient-from:rgb(8 51 68 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(8 51 68 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-950\/70{--tw-gradient-from:rgb(30 27 75 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-400{--tw-gradient-to:rgb(129 140 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #818cf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-indigo-500\/10{--tw-gradient-to:rgb(99 102 241 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(99 102 241 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-orange-500{--tw-gradient-to:rgb(249 115 22 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f97316 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-pink-400{--tw-gradient-to:#f472b6 var(--tw-gradient-to-position)}.to-pink-500\/10{--tw-gradient-to:rgb(236 72 153 / 0.1) var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.fill-amber-400{fill:#fbbf24}.fill-cyan-400{fill:#22d3ee}.fill-red-400{fill:#f87171}.fill-slate-400{fill:#94a3b8}.fill-slate-500{fill:#64748b}.fill-white{fill:#fff}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pr-3{padding-right:0.75rem}.pt-2{padding-top:0.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-8xl{font-size:6rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-normal{line-height:1.5}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-normal{letter-spacing:0em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-300\/80{color:rgb(252 211 77 / 0.8)}.text-amber-300\/90{color:rgb(252 211 77 / 0.9)}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-300\/80{color:rgb(103 232 249 / 0.8)}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-cyan-500\/70{color:rgb(6 182 212 / 0.7)}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-300\/80{color:rgb(165 180 252 / 0.8)}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-red-300\/80{color:rgb(252 165 165 / 0.8)}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-400\/70{color:rgb(148 163 184 / 0.7)}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.placeholder-slate-600::placeholder{--tw-placeholder-opacity:1;color:rgb(71 85 105 / var(--tw-placeholder-opacity, 1))}.opacity-10{opacity:0.1}.opacity-15{opacity:0.15}.opacity-20{opacity:0.2}.opacity-90{opacity:0.9}.opacity-\[0\.03\]{opacity:0.03}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-500\/25{--tw-shadow-color:rgb(245 158 11 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-400\/30{--tw-shadow-color:rgb(34 211 238 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.blur-\[110px\]{--tw-blur:blur(110px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[90px\]{--tw-blur:blur(90px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:bg-cyan-500\/30:hover{background-color:rgb(6 182 212 / 0.3)}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 1024px){.lg\:p-10{padding:2.5rem}.lg\:p-3{padding:0.75rem}.lg\:text-3xl{font-size:1.875rem;line-height:2.25rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}.lg\:text-\[9\.5rem\]{font-size:9.5rem}.lg\:text-base{font-size:1rem;line-height:1.5rem}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style><style>@keyframes revealDetail{from{opacity:0;transform:translateY(10px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-bottom-12{bottom:-3rem}.-bottom-32{bottom:-8rem}.-left-12{left:-3rem}.-left-32{left:-8rem}.-right-12{right:-3rem}.-right-32{right:-8rem}.-top-12{top:-3rem}.-top-32{top:-8rem}.bottom-1\/4{bottom:25%}.bottom-4{bottom:1rem}.left-1\/2{left:50%}.left-1\/4{left:25%}.right-1\/4{right:25%}.right-5{right:1.25rem}.top-1\/2{top:50%}.top-1\/4{top:25%}.z-0{z-index:0}.z-10{z-index:10}.z-40{z-index:40}.col-span-4{grid-column:span 4 / span 4}.col-span-5{grid-column:span 5 / span 5}.col-span-7{grid-column:span 7 / span 7}.col-span-8{grid-column:span 8 / span 8}.mx-2{margin-left:0.5rem;margin-right:0.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-24{height:6rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-40{height:10rem}.h-96{height:24rem}.h-\[380px\]{height:380px}.h-\[520px\]{height:520px}.h-\[650px\]{height:650px}.h-\[720px\]{height:720px}.h-auto{height:auto}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[98vh\]{max-height:98vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-3{width:0.75rem}.w-40{width:10rem}.w-64{width:16rem}.w-96{width:24rem}.w-\[520px\]{width:520px}.w-\[650px\]{width:650px}.w-\[720px\]{width:720px}.w-full{width:100%}.w-screen{width:100vw}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-none{max-width:none}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-90{--tw-rotate:-90deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-\[36px\]{border-radius:36px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500\/15{border-color:rgb(245 158 11 / 0.15)}.border-amber-500\/20{border-color:rgb(245 158 11 / 0.2)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-blue-500\/20{border-color:rgb(59 130 246 / 0.2)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-500\/15{border-color:rgb(6 182 212 / 0.15)}.border-cyan-500\/20{border-color:rgb(6 182 212 / 0.2)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-cyan-500\/50{border-color:rgb(6 182 212 / 0.5)}.border-emerald-500\/20{border-color:rgb(16 185 129 / 0.2)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-indigo-500\/20{border-color:rgb(99 102 241 / 0.2)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-indigo-500\/50{border-color:rgb(99 102 241 / 0.5)}.border-purple-500\/40{border-color:rgb(168 85 247 / 0.4)}.border-red-500\/20{border-color:rgb(239 68 68 / 0.2)}.border-red-500\/30{border-color:rgb(239 68 68 / 0.3)}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/50{border-color:rgb(30 41 59 / 0.5)}.border-slate-800\/60{border-color:rgb(30 41 59 / 0.6)}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-yellow-500\/20{border-color:rgb(234 179 8 / 0.2)}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-blue-500\/10{background-color:rgb(59 130 246 / 0.1)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-400\/40{background-color:rgb(34 211 238 / 0.4)}.bg-cyan-400\/80{background-color:rgb(34 211 238 / 0.8)}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-cyan-950{--tw-bg-opacity:1;background-color:rgb(8 51 68 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-indigo-400\/40{background-color:rgb(129 140 248 / 0.4)}.bg-indigo-500\/10{background-color:rgb(99 102 241 / 0.1)}.bg-indigo-500\/20{background-color:rgb(99 102 241 / 0.2)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-950\/50{background-color:rgb(30 27 75 / 0.5)}.bg-purple-500\/10{background-color:rgb(168 85 247 / 0.1)}.bg-red-500\/10{background-color:rgb(239 68 68 / 0.1)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/40{background-color:rgb(2 6 23 / 0.4)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-yellow-500\/10{background-color:rgb(234 179 8 / 0.1)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500\/10{--tw-gradient-from:rgb(6 182 212 / 0.1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-950\/70{--tw-gradient-from:rgb(8 51 68 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(8 51 68 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-950\/70{--tw-gradient-from:rgb(30 27 75 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-400{--tw-gradient-to:rgb(129 140 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #818cf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-indigo-500\/10{--tw-gradient-to:rgb(99 102 241 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(99 102 241 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-orange-500{--tw-gradient-to:rgb(249 115 22 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f97316 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-pink-400{--tw-gradient-to:#f472b6 var(--tw-gradient-to-position)}.to-pink-500\/10{--tw-gradient-to:rgb(236 72 153 / 0.1) var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.fill-amber-400{fill:#fbbf24}.fill-cyan-400{fill:#22d3ee}.fill-red-400{fill:#f87171}.fill-slate-400{fill:#94a3b8}.fill-slate-500{fill:#64748b}.fill-white{fill:#fff}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pr-3{padding-right:0.75rem}.pt-2{padding-top:0.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-8xl{font-size:6rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-normal{line-height:1.5}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-normal{letter-spacing:0em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-300\/80{color:rgb(252 211 77 / 0.8)}.text-amber-300\/90{color:rgb(252 211 77 / 0.9)}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-300\/80{color:rgb(103 232 249 / 0.8)}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-cyan-500\/70{color:rgb(6 182 212 / 0.7)}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-300\/80{color:rgb(165 180 252 / 0.8)}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-red-300\/80{color:rgb(252 165 165 / 0.8)}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-400\/70{color:rgb(148 163 184 / 0.7)}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.placeholder-slate-600::placeholder{--tw-placeholder-opacity:1;color:rgb(71 85 105 / var(--tw-placeholder-opacity, 1))}.opacity-10{opacity:0.1}.opacity-15{opacity:0.15}.opacity-20{opacity:0.2}.opacity-90{opacity:0.9}.opacity-\[0\.03\]{opacity:0.03}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-500\/25{--tw-shadow-color:rgb(245 158 11 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-400\/30{--tw-shadow-color:rgb(34 211 238 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.blur-\[110px\]{--tw-blur:blur(110px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[90px\]{--tw-blur:blur(90px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:bg-cyan-500\/30:hover{background-color:rgb(6 182 212 / 0.3)}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 1024px){.lg\:p-10{padding:2.5rem}.lg\:p-3{padding:0.75rem}.lg\:text-3xl{font-size:1.875rem;line-height:2.25rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}.lg\:text-\[9\.5rem\]{font-size:9.5rem}.lg\:text-base{font-size:1rem;line-height:1.5rem}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style><style>@keyframes revealDetail{from{opacity:0;transform:translateY(10px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}</style>
+<style id="echo-refinement-layer">
+  /* Slides 2–15 only: preserve the ECHO identity while tightening hierarchy. */
+  .slide:not([data-slide="1"]):not([data-slide="16"]) {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    text-rendering: optimizeLegibility;
+  }
+  .slide:not([data-slide="1"]):not([data-slide="16"]) h2,
+  .slide:not([data-slide="1"]):not([data-slide="16"]) h3,
+  .slide:not([data-slide="1"]):not([data-slide="16"]) h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    letter-spacing: -0.025em;
+  }
+  .slide:not([data-slide="1"]):not([data-slide="16"]) .font-mono,
+  .slide:not([data-slide="1"]):not([data-slide="16"]) code {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+  .slide:not([data-slide="1"]):not([data-slide="16"]) h2 {
+    max-width: 100%;
+    line-height: 1.06 !important;
+    margin-bottom: clamp(0.6rem, 1.1vw, 1rem) !important;
+  }
+  .slide:not([data-slide="1"]):not([data-slide="16"]) p,
+  .slide:not([data-slide="1"]):not([data-slide="16"]) li {
+    line-height: 1.52 !important;
+    text-wrap: pretty;
+  }
+  .slide:not([data-slide="1"]):not([data-slide="16"]) .glass-card,
+  .slide:not([data-slide="1"]):not([data-slide="16"]) [class*="rounded-xl"],
+  .slide:not([data-slide="1"]):not([data-slide="16"]) [class*="rounded-2xl"] {
+    box-shadow: 0 10px 28px rgba(0,0,0,.22);
+  }
+  .slide:not([data-slide="1"]):not([data-slide="16"]) button:focus-visible,
+  .slide:not([data-slide="1"]):not([data-slide="16"]) input:focus-visible {
+    outline: 2px solid #67e8f9 !important;
+    outline-offset: 3px;
+  }
+  .slide:not([data-slide="1"]):not([data-slide="16"]) [style*="revealDetail"] {
+    animation-duration: .42s !important;
+  }
+  #slideControls[hidden] { display: none !important; }
+  #slideControls button:disabled { opacity: .35; cursor: not-allowed; }
+  @media (max-width: 760px) {
+    body.content-slide-active { height: auto !important; min-height: 100vh; overflow-y: auto !important; overflow-x: hidden !important; }
+    body.content-slide-active main.slide-viewport { height: auto !important; min-height: 100vh; overflow: visible !important; align-items: flex-start !important; }
+    body.content-slide-active main.slide-viewport > div { height: auto !important; max-height: none !important; }
+    body.content-slide-active .slide:not([data-slide="1"]):not([data-slide="16"]) { min-height: calc(100vh - 24px); height: auto !important; max-height: none !important; overflow: visible !important; padding: 1.25rem !important; }
+    body.content-slide-active .slide:not([data-slide="1"]):not([data-slide="16"]) .grid { grid-template-columns: minmax(0,1fr) !important; }
+    body.content-slide-active .slide:not([data-slide="1"]):not([data-slide="16"]) [class*="col-span-"] { grid-column: 1 / -1 !important; }
+    body.content-slide-active #slideControls { position: sticky; bottom: 10px; left: 10px; width: max-content; margin: 0 0 10px 10px; }
+    body.content-slide-active #slideIndicator { position: fixed; bottom: 14px !important; right: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide:not([data-slide="1"]):not([data-slide="16"]),
+    .slide:not([data-slide="1"]):not([data-slide="16"]) *,
+    #slideControls * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- Laser pointer dot -->
+
+  <!-- Background Ambient Mesh -->
+  <div class="ambient-bg"></div>
+<!-- MAIN SLIDE CANVAS -->
+  <main class="relative flex items-center justify-center w-full h-full p-2 lg:p-3 overflow-hidden slide-viewport">
+    <div class="w-full max-w-none h-full max-h-[98vh] relative flex flex-col justify-center">
+
+            <!-- ============================================== -->
+      <!-- SLIDE 1: COVER KEYNOTE (ELEGANT & COMPACT) -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-center items-center text-center p-8 h-full rounded-2xl glass-card border border-indigo-500/20 relative overflow-hidden" data-slide="1" style="--mx: 54.29141465731052%; --my: 57.78209782202248%;">
+        <!-- Soft, sophisticated ambient light glows (toned down, gentle) -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-[90px] pointer-events-none echo-pulse-gentle" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-500/10 rounded-full blur-[90px] pointer-events-none echo-pulse-gentle" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;"></div>
+
+        <!-- Seminar Capsule Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/60 border border-slate-800 text-cyan-300 text-xs font-mono font-semibold uppercase tracking-wider mb-6 stagger-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+          <span class="w-2 h-2 rounded-full bg-cyan-400/80 animate-pulse" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;"></span>
+          Design Thinking &amp; Innovation Seminar 2026
+        </div>
+
+       <h1 class="condensed-display text-8xl lg:text-[9.5rem] tracking-tight mb-3 stagger-2">
+          PROJECT <span class="gradient-hero">ECHO</span>
+        </h1>
+
+        <!-- High-Contrast Subtitle with the "Dumb Question" Gradient Highlight -->
+        <p class="text-2xl lg:text-3xl font-extrabold text-slate-100 max-w-5xl mb-5 stagger-3 tracking-tight leading-snug" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+          Overcoming the <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-400 font-black">"Dumb Question"</span> Silence in Higher Education
+        </p>
+
+        <!-- Technical Description -->
+        <p class="text-sm lg:text-base font-normal text-slate-400 max-w-3xl mb-4 stagger-4 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+          A Human-Centered Interaction Protocol for Real-Time, Frictionless Classroom Pacing &amp; Comprehension Feedback
+        </p>
+      </section>
+
+
+              <!-- ============================================== -->
+      <!-- SLIDE 2: THE HOOK (THE UNIVERSAL PARADOX) -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card relative overflow-hidden" data-slide="2" style="background: linear-gradient(135deg, rgba(10, 16, 34, 0.96), rgba(8, 14, 29, 0.94)) !important; --mx: 48.71865794497982%; --my: 56.8175817495972%;">
+        <!-- Clean, colorless geometric grid overlay for the background -->
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none z-0" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="z-10 relative">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono">01. The Problem Hook</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">The Universal Classroom Paradox</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">The glaring asymmetry between synchronous silence and immediate digital support query</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 my-auto z-10 relative">
+          <!-- Left: Lecture -->
+          <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 stagger-1 relative overflow-hidden backdrop-blur-md" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div class="absolute -top-12 -left-12 w-40 h-40 opacity-15 pointer-events-none animate-spin" style="animation-duration: 40s;">
+              <svg viewBox="0 0 100 100" class="w-full h-full text-slate-400">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 4"></circle>
+                <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="0.5"></circle>
+                <line x1="50" y1="5" x2="50" y2="95" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 2"></line>
+                <line x1="5" y1="50" x2="95" y2="50" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 2"></line>
+              </svg>
+            </div>
+            
+            <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase mb-3">
+              <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;"></span> Lecture</span>
+              <span class="font-mono text-slate-500">CSE 10</span>
+            </div>
+            
+            <div class="text-xl font-bold text-white mb-3">
+              Professor: "Any questions in Chapter 3?"<br>
+              <span class="text-slate-400 font-serif italic text-base">The Room: *Deafening Silence*</span>
+            </div>
+            
+            <!-- Single explanatory 3-line sentence -->
+            <p class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800/60" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+              During a live lecture, fear of appearing unprepared can keep students from voicing doubts. The resulting silence may be mistaken for understanding.
+            </p>
+          </div>
+
+          <!-- Right: AI Chatbot -->
+          <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 stagger-2 relative overflow-hidden backdrop-blur-md" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+            <div class="absolute -bottom-12 -right-12 w-40 h-40 opacity-15 pointer-events-none animate-spin" style="animation-duration: 50s; animation-direction: reverse;">
+              <svg viewBox="0 0 100 100" class="w-full h-full text-slate-400">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 6"></circle>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.5"></circle>
+                <circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="1 3"></circle>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase mb-3">
+              <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;"></span> AI Chatbot</span>
+              <span class="font-mono text-slate-500">Post-Class Query</span>
+            </div>
+            <div class="text-xl font-bold text-slate-200 mb-3">
+              Student: "Can you explain Chapter 3?"<br>
+              <span class="text-slate-400 text-sm font-normal">System: "Let's break down the concepts step-by-step..."</span>
+            </div>
+            
+            <!-- Single explanatory 3-line sentence -->
+            <p class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800/60" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">
+              After class, students may turn to private chatbots to revisit concepts they did not feel comfortable asking about in public. The contrast suggests that the desire to learn is present, but the classroom channel can feel too exposed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+
+
+            <!-- ============================================== -->
+      <!-- SLIDE 3: EMPATHY - QUANTITATIVE RESEARCH -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="3">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">02. Empathize Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Primary Research: Quantitative Data (N = 52)</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Field survey conducted across sophomore and junior STEM/Business lecture sections</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 my-auto">
+          <!-- Metric 1 -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/40 text-center stagger-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div class="text-4xl font-black text-amber-400 mb-1">88.5%</div>
+            <div class="text-xs font-semibold text-slate-200 mb-1">Silence Rate</div>
+            <div class="text-[11px] text-slate-400">Admitted staying silent with an active doubt in the past 14 days</div>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-red-500/40 text-center stagger-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">
+            <div class="text-4xl font-black text-red-400 mb-1">73.1%</div>
+            <div class="text-xs font-semibold text-slate-200 mb-1">Judgment Anxiety</div>
+            <div class="text-[11px] text-slate-400">Feared asking something "too obvious" or being judged as slow by peers</div>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-purple-500/40 text-center stagger-3" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+            <div class="text-4xl font-black text-purple-400 mb-1">67.3%</div>
+            <div class="text-xs font-semibold text-slate-200 mb-1">Mental Disconnect</div>
+            <div class="text-[11px] text-slate-400">Completely stopped absorbing subsequent topics once an early doubt was missed</div>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-center stagger-4" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+            <div class="text-4xl font-black text-cyan-400 mb-1">94.2%</div>
+            <div class="text-xs font-semibold text-slate-200 mb-1">Digital Preference</div>
+            <div class="text-[11px] text-slate-400">Stated they would signal confusion if 100% anonymous &amp; one-tap</div>
+          </div>
+        </div>
+
+        <!-- Distribution Breakdown -->
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+          <div class="text-xs font-bold text-slate-300 uppercase mb-2 flex justify-between">
+            <span>Student Coping Strategy When Lost in Lecture:</span>
+            <span class="text-cyan-400 font-mono">Survey Breakdown</span>
+          </div>
+          <div class="grid grid-cols-3 gap-4 text-xs text-slate-300">
+            <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">
+              <span class="text-red-400 font-bold block mb-1">54% — Post-Class Cramming</span>
+              <span class="text-[11px] text-slate-400">Search YouTube/ChatGPT at 2 AM to understand fundamental concepts.</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">
+              <span class="text-amber-400 font-bold block mb-1">31% — Whisper to Neighbors</span>
+              <span class="text-[11px] text-slate-400">Distract nearby friends, disrupting their focus as well.</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">
+              <span class="text-purple-400 font-bold block mb-1">15% — Surrender / Give Up</span>
+              <span class="text-[11px] text-slate-400">Resign to lower grades or mark chapter as "impossible".</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+            <!-- ============================================== -->
+      <!-- SLIDE 4: EMPATHY - QUALITATIVE ARCHETYPES -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="4">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">02. Empathize Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Archetypes of the students and faculty</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Direct voices from the classroom observations and in-depth student and faculty interviews.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 my-auto">
+          <!-- Archetype 1: Student -->
+          <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between stagger-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div>
+              <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider font-mono">Student Archetype</span>
+              <h3 class="text-lg font-bold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">The Anxious Student</h3>
+              <p class="text-sm text-slate-300 italic mt-3 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+                "I struggle to formulate my question in my head, rehearsing it repeatedly to make sure it sounds smart. By the time I gather enough courage to raise my hand, the professor is already several slides ahead."
+              </p>
+            </div>
+            <div class="mt-6 text-xs text-cyan-300 bg-cyan-500/10 p-2.5 rounded-lg border border-cyan-500/15 font-mono" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+              Friction: Vocal formulation latency &amp; evaluation anxiety
+            </div>
+          </div>
+
+          <!-- Archetype 2: Professor -->
+          <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between stagger-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+            <div>
+              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider font-mono">Professor Archetype</span>
+              <h3 class="text-lg font-bold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">The Blindfolded Educator</h3>
+              <p class="text-sm text-slate-300 italic mt-3 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">
+                "I ask 'any questions?' and meet a wall of silence, assuming everyone is completely clear on the topic. Only weeks later during grading do I realize half the class failed to grasp the core concepts."
+              </p>
+            </div>
+            <div class="mt-6 text-xs text-amber-300 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/15 font-mono" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">
+              Friction: Zero real-time diagnostic signal &amp; pacing telemetry
+            </div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-400 text-center font-medium">
+          Key Empathy Synthesis: <strong>Both students and faculty are frustrated by the exact same silence.</strong>
+        </div>
+      </section>
+
+
+      <!-- ============================================== -->
+      <!-- SLIDE 5: COGNITIVE SCIENCE & PSYCHOLOGY -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="5">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">02. Empathize Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Cognitive Psychology: Why "Just Ask" Is Harder Than It Sounds</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Four social and cognitive mechanisms that can discourage students from speaking up</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 my-auto">
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 flex flex-col justify-between stagger-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div>
+              <div class="text-amber-400 text-lg mb-1">🔦</div>
+              <h4 class="text-sm font-bold text-white">The Spotlight Effect</h4>
+              <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">Students may overestimate how closely peers notice them. Raising a hand can feel like stepping under an interrogation spotlight where every peer is judging their ability.</p>
+            </div>
+            <div class="text-[10px] text-amber-300/80 font-mono mt-3">Risk: Social Exposure</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 flex flex-col justify-between stagger-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+            <div>
+              <div class="text-cyan-400 text-lg mb-1">🎭</div>
+              <h4 class="text-sm font-bold text-white">Pluralistic Ignorance</h4>
+              <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">Because everyone sits quietly, each student assumes: <em>"Everyone else understands; I am the only idiot."</em> Universal confusion disguises itself as universal clarity.</p>
+            </div>
+            <div class="text-[10px] text-cyan-300/80 font-mono mt-3">Risk: False Consensus</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-red-500/30 flex flex-col justify-between stagger-3" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+            <div>
+              <div class="text-red-400 text-lg mb-1">⚖️</div>
+              <h4 class="text-sm font-bold text-white">Evaluation Apprehension</h4>
+              <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">Fear of negative appraisal from authority. Students dread hearing: <em>"We covered this in Week 1, why don't you know this?"</em> Silence preserves personal dignity.</p>
+            </div>
+            <div class="text-[10px] text-red-300/80 font-mono mt-3">Risk: Academic Rejection</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-indigo-500/30 flex flex-col justify-between stagger-4" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">
+            <div>
+              <div class="text-indigo-400 text-lg mb-1">👥</div>
+              <h4 class="text-sm font-bold text-white">Diffusion of Responsibility</h4>
+              <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">Diffusion of responsibility in groups &gt;30. Every student assumes someone braver will raise their hand, resulting in collective paralysis.</p>
+            </div>
+            <div class="text-[10px] text-indigo-300/80 font-mono mt-3">Risk: Responsibility Diffusion</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-slate-900/60 border border-slate-800 text-center text-xs text-slate-300" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+          <span class="text-amber-400 font-bold">Design Principle:</span> Advice alone may not overcome persistent social and cognitive barriers. You must <strong>re-engineer the interaction channel</strong>.
+        </div>
+      </section>
+
+            <!-- ============================================== -->
+      <!-- SLIDE 6: ROOT CAUSE ANALYSIS (THE 5 WHYS) -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="6">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">03. Define Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">The Five Whys</h2>
+        </div>
+
+        <!-- Fully Expanded & Balanced 5 Whys Chain -->
+        <div class="my-auto space-y-4 max-w-5xl mx-auto w-full z-10 relative">
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm flex items-center gap-4 transition-all duration-300" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">
+            <span class="px-3 py-1 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 font-mono font-bold whitespace-nowrap" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">Why 1</span>
+            <span class="text-slate-300">Why do students fall behind during lectures? <span class="text-slate-500 mx-2">➔</span> <em class="text-white font-medium">An early concept remains unclear.</em></span>
+          </div>
+          
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm flex items-center gap-4 transition-all duration-300" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">
+            <span class="px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 font-mono font-bold whitespace-nowrap" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">Why 2</span>
+            <span class="text-slate-300">Why does it remain unclear? <span class="text-slate-500 mx-2">➔</span> <em class="text-white font-medium">Students may not clarify doubts during class.</em></span>
+          </div>
+          
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm flex items-center gap-4 transition-all duration-300" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+            <span class="px-3 py-1 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 font-mono font-bold whitespace-nowrap" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">Why 3</span>
+            <span class="text-slate-300">Why don't they ask? <span class="text-slate-500 mx-2">➔</span> <em class="text-white font-medium">Public questioning can feel socially risky.</em></span>
+          </div>
+          
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm flex items-center gap-4 transition-all duration-300" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">
+            <span class="px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono font-bold whitespace-nowrap" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">Why 4</span>
+            <span class="text-slate-300">Why does that risk matter? <span class="text-slate-500 mx-2">➔</span> <em class="text-white font-medium">The most visible channel is speaking in front of the room.</em></span>
+          </div>
+          
+          <div class="p-4 rounded-xl bg-slate-950/40 border border-slate-800 text-sm flex items-center gap-4 transition-all duration-300" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">
+            <span class="px-3 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono font-bold whitespace-nowrap" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">Why 5</span>
+            <span class="text-slate-200">Why is speaking up the only available channel? <span class="text-slate-400 mx-2">➔</span> <em class="text-white font-medium">Many classrooms lack a low-effort way for students to signal confusion.</em></span>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-400 text-center mt-4">
+          The Problem is NOT Student Intelligence. <strong>The Problem is Architectural Latency.</strong>
+        </div>
+      </section>
+
+            <!-- ============================================== -->
+      <!-- SLIDE 6: ROOT CAUSE ANALYSIS (THE 5 WHYS) -->
+      <!-- ============================================== -->
+      
+
+
+            <!-- ============================================== -->
+      <!-- SLIDE 6: ROOT CAUSE ANALYSIS (THE 5 WHYS) -->
+      <!-- ============================================== -->
+      
+            <!-- ============================================== -->
+      <!-- SLIDE 7: USER PERSONA ("HESITANT HARI") -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="7">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">03. Define Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">User Persona: "Hesitant Hari"</h2>
+          <p class="text-xs text-slate-400 font-mono" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Humanizing the primary user through deep contextual empathy</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-5 my-auto">
+          <!-- Persona Profile Card -->
+          <div class="col-span-4 p-5 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 flex flex-col justify-between" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center font-bold text-lg text-white font-mono border border-slate-700" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">HH</div>
+                <div>
+                  <h3 class="text-base font-bold text-white font-mono" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">Hari (19)</h3>
+                  <p class="text-[11px] text-slate-500 font-mono" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">CS Major • 7.9 GPA</p>
+                </div>
+              </div>
+              <div class="space-y-2 text-xs text-slate-300 font-mono">
+                <div><span>Class Habits:</span> Sits in row 3, diligent note-taker</div>
+                <div><span>Core Driver:</span> Real mastery over memorization</div>
+                <div><span>Core Friction:</span> Fast pacing with no pauses</div>
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 bg-slate-950 p-2.5 rounded-lg border border-slate-800 italic font-mono leading-normal" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+              "I struggle alone at night rather than face peer judgment in class."
+            </div>
+          </div>
+
+          <!-- 4-Quadrant Empathy Map -->
+          <div class="col-span-8 grid grid-cols-2 gap-3.5">
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">
+              <span class="text-xs font-bold text-slate-400 uppercase font-mono tracking-wider">SAYS</span>
+              <p class="text-xs text-white font-mono mt-2 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">Nods along to avoid standing out</p>
+              <p class="text-[11px] text-slate-500 font-mono mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">"I'll figure it out later on my own"</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+              <span class="text-xs font-bold text-slate-400 uppercase font-mono tracking-wider">THINKS</span>
+              <p class="text-xs text-white font-mono mt-2 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">Unsure where the derivation logic broke</p>
+              <p class="text-[11px] text-slate-500 font-mono mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">"If I ask, I delay the entire room"</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+              <span class="text-xs font-bold text-slate-400 uppercase font-mono tracking-wider">DOES</span>
+              <p class="text-xs text-white font-mono mt-2 leading-relaxed">Copies formulas without processing logic</p>
+              <p class="text-[11px] text-slate-500 font-mono mt-1">Diverts gaze to desk when questions asked</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+              <span class="text-xs font-bold text-slate-400 uppercase font-mono tracking-wider">FEELS</span>
+              <p class="text-xs text-white font-mono mt-2 leading-relaxed">Spike of panic at minute twenty</p>
+              <p class="text-[11px] text-slate-500 font-mono mt-1">Growing academic anxiety and resignation</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-400 text-center font-mono">
+          The Design Challenge: Hari doesn't lack motivation—he lacks psychological safety.
+        </div>
+      </section>
+
+
+
+       <!-- ============================================== -->
+      <!-- SLIDE 8: THE 50-MINUTE JOURNEY MAP -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card relative overflow-hidden" data-slide="8">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">03. Define Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">The 50-Minute Emotional Journey Map</h2>
+        </div>
+
+        <!-- Geometric Telemetry Graph Section -->
+        <div class="my-auto w-full max-w-5xl mx-auto">
+          <div class="p-6 rounded-2xl bg-slate-950/80 border border-slate-800/80 relative overflow-hidden backdrop-blur-md" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">
+            
+
+            <!-- Coordinate Canvas with Direct Labelling -->
+            <svg viewBox="0 0 1000 360" class="w-full h-auto overflow-visible">
+              <defs>
+                <lineargradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#22d3ee"></stop>
+                  <stop offset="28%" stop-color="#38bdf8"></stop>
+                  <stop offset="45%" stop-color="#f59e0b"></stop>
+                  <stop offset="70%" stop-color="#ef4444"></stop>
+                  <stop offset="100%" stop-color="#64748b"></stop>
+                </lineargradient>
+                <lineargradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"></stop>
+                  <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.06"></stop>
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0"></stop>
+                </lineargradient>
+              </defs>
+
+              <!-- Horizontal Grid Lines -->
+              <line x1="80" y1="50" x2="950" y2="50" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="80" y1="180" x2="950" y2="180" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="80" y1="310" x2="950" y2="310" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"></line>
+
+              <!-- Y-Axis Labels -->
+              <text x="70" y="54" text-anchor="end" class="text-[10px] font-mono fill-cyan-400 font-bold">+3 HIGH</text>
+              <text x="70" y="184" text-anchor="end" class="text-[10px] font-mono fill-slate-500">0 BASE</text>
+              <text x="70" y="314" text-anchor="end" class="text-[10px] font-mono fill-red-400 font-bold">-4 DROP</text>
+
+              <!-- Shaded Critical Window Box (Min 15 to Min 30) -->
+              <rect x="320" y="10" width="220" height="330" fill="rgba(245, 158, 11, 0.04)" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3" rx="8"></rect>
+              <text x="330" y="28" class="text-[9px] font-mono fill-amber-400 font-bold tracking-wider">CRITICAL WINDOW (MIN 15–30)</text>
+
+              <!-- Filled Area Under Curve -->
+              <path d="M 120,50 C 230,50 300,60 380,110 C 470,170 540,280 620,300 C 730,310 830,310 930,310 L 930,340 L 120,340 Z" fill="url(#areaGrad)"></path>
+
+              <!-- Main Decay Trajectory Line -->
+              <path d="M 120,50 C 230,50 300,60 380,110 C 470,170 540,280 620,300 C 730,310 830,310 930,310" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round"></path>
+
+              <!-- Node Points, Connector Pointers, and Integrated Labels -->
+              
+              <!-- Point 1: Min 00-15 -->
+              <circle cx="120" cy="50" r="6" fill="#02040a" stroke="#22d3ee" stroke-width="2.5"></circle>
+              <line x1="120" y1="50" x2="120" y2="25" stroke="#334155" stroke-width="1"></line>
+              <text x="130" y="20" class="text-[11px] font-mono fill-white font-bold">00–15 Min: High Focus</text>
+              <text x="130" y="32" class="text-[10px] font-mono fill-slate-400">logic tracked smoothly</text>
+
+              <!-- Point 2: Min 15-22 -->
+              <circle cx="380" cy="110" r="6" fill="#02040a" stroke="#38bdf8" stroke-width="2.5"></circle>
+              <line x1="380" y1="110" x2="380" y2="75" stroke="#334155" stroke-width="1"></line>
+              <text x="390" y="70" class="text-[11px] font-mono fill-white font-bold">15-22 Min: The Gap</text>
+              <text x="390" y="82" class="text-[10px] font-mono fill-slate-400">First doubt; hesitation begins</text>
+
+              <!-- Point 3: Min 22-30 -->
+              <circle cx="510" cy="226" r="6" fill="#02040a" stroke="#f59e0b" stroke-width="2.5"></circle>
+              <line x1="510" y1="226" x2="510" y2="190" stroke="#334155" stroke-width="1"></line>
+              <text x="520" y="184" class="text-[11px] font-mono fill-white font-bold">22-30 Min: The Dilemma</text>
+              <text x="520" y="196" class="text-[10px] font-mono fill-slate-400">Social fear actively suppresses doubt vocalization</text>
+
+              <!-- Point 4: Min 30-45 -->
+              <circle cx="680" cy="300" r="6" fill="#02040a" stroke="#ef4444" stroke-width="2.5"></circle>
+              <line x1="680" y1="300" x2="680" y2="265" stroke="#334155" stroke-width="1"></line>
+              <text x="690" y="260" class="text-[11px] font-mono fill-white font-bold">30-45 Min: Cognitive Freeze</text>
+              <text x="690" y="272" class="text-[10px] font-mono fill-slate-400">attention and recall may decline</text>
+
+              <!-- Point 5: Min 45-50 -->
+              <circle cx="930" cy="310" r="6" fill="#02040a" stroke="#64748b" stroke-width="2.5"></circle>
+              <line x1="930" y1="310" x2="930" y2="285" stroke="#334155" stroke-width="1"></line>
+              <text x="920" y="265" text-anchor="end" class="text-[11px] font-mono fill-white font-bold">                               Flatline</text>
+              
+
+            </svg>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-mono text-slate-300 flex items-center justify-between" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+          <span class="text-amber-400 font-bold">KEY TIMELINE THRESHOLD:</span>
+          <span>Adaptive pacing mechanisms must intervene in the highlighted window before disengagement deepens.</span>
+        </div>
+      </section>
+
+
+
+      <!-- ============================================== -->
+      <!-- SLIDE 9: FORMAL POV & HMW STATEMENTS -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="9">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">03. Define Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Formal Problem Framing (POV &amp; HMW)</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">The methodological bridge linking user empathy to actionable engineering</p>
+        </div>
+
+        <div class="space-y-5 my-auto">
+          <!-- POV Box -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-950 border-2 border-indigo-500/50 shadow-xl" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider">Point of View (POV) Formula:</span>
+              <span class="text-[11px] font-mono text-slate-400">[User] + [Need] + [Surprising Insight]</span>
+            </div>
+            <p class="text-lg lg:text-xl font-bold text-white leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">
+              "Hesitant undergraduate students need a <span class="text-cyan-300">zero-friction, anonymous interaction medium</span> to signal pacing and confusion during live lectures, because public question-asking triggers <span class="text-red-400">severe evaluation anxiety</span>, forcing them into silent cognitive disengagement."
+            </p>
+          </div>
+
+          <!-- HMW Box -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-slate-900 to-slate-950 border-2 border-cyan-500/50 shadow-xl" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">Primary "How Might We" (HMW) Anchor:</span>
+              <span class="text-[11px] font-mono text-slate-400">Generative Question</span>
+            </div>
+            <p class="text-lg lg:text-xl font-bold text-white leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+              "How might we empower students to voice doubts and signal pacing anomalies in real-time <span class="text-amber-300">without breaking the lecture flow</span> or exposing them to peer embarrassment?"
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 text-xs text-slate-400">
+          <div class="p-2 rounded bg-slate-900/80 border border-slate-800 text-center" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;"><strong class="text-slate-200">Constraint 1:</strong> Sub-second latency</div>
+          <div class="p-2 rounded bg-slate-900/80 border border-slate-800 text-center" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;"><strong class="text-slate-200">Constraint 2:</strong> Zero login friction</div>
+          <div class="p-2 rounded bg-slate-900/80 border border-slate-800 text-center" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;"><strong class="text-slate-200">Constraint 3:</strong> Non-intrusive professor HUD</div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SLIDE 10: IDEATION & SCAMPER MATRIX -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="10">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">04. Ideate Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Divergent Ideation &amp; Trade-off Matrix</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Applying SCAMPER and Crazy 8s to evaluate 4 distinct solution vectors</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 my-auto">
+          <!-- Vector 1 -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div>
+              <span class="text-[10px] font-bold text-red-400 uppercase">Vector A</span>
+              <h4 class="text-sm font-bold text-white mt-0.5">Physical Clickers (Hardware)</h4>
+              <p class="text-[11px] text-slate-400 mt-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">Handheld voting remotes handed out at classroom door.</p>
+              <div class="mt-2 text-[11px] text-slate-300 space-y-1">
+                <div>• High hardware maintenance</div>
+                <div>• Batteries die, devices stolen</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] font-bold text-red-400 bg-red-500/10 p-1.5 rounded text-center" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">REJECTED: Hardware Cost</div>
+          </div>
+
+          <!-- Vector 2 -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+            <div>
+              <span class="text-[10px] font-bold text-amber-400 uppercase">Vector B</span>
+              <h4 class="text-sm font-bold text-white mt-0.5">Conference Apps (Slido)</h4>
+              <p class="text-[11px] text-slate-400 mt-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">Third-party polling software made for 500-person summits.</p>
+              <div class="mt-2 text-[11px] text-slate-300 space-y-1">
+                <div>• Pin codes &amp; login friction</div>
+                <div>• Disruptive full-screen takeover</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] font-bold text-amber-400 bg-amber-500/10 p-1.5 rounded text-center" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">REJECTED: High Friction</div>
+          </div>
+
+          <!-- Vector 3 -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">
+            <div>
+              <span class="text-[10px] font-bold text-purple-400 uppercase">Vector C</span>
+              <h4 class="text-sm font-bold text-white mt-0.5">WhatsApp / Discord Bot</h4>
+              <p class="text-[11px] text-slate-400 mt-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">Bots in class group chat compiling questions.</p>
+              <div class="mt-2 text-[11px] text-slate-300 space-y-1">
+                <div>• Exposes student phone numbers</div>
+                <div>• Off-topic memes flood chat</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] font-bold text-purple-400 bg-purple-500/10 p-1.5 rounded text-center" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">REJECTED: Zero Privacy</div>
+          </div>
+
+          <!-- Vector 4: ECHO -->
+          <div class="p-4 rounded-xl bg-indigo-950/50 border-2 border-cyan-400 flex flex-col justify-between echo-glow" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+            <div>
+              <span class="text-[10px] font-bold text-cyan-400 uppercase">Vector D: ECHO</span>
+              <h4 class="text-sm font-bold text-white mt-0.5">Ambient Web HUD</h4>
+              <p class="text-[11px] text-slate-200 mt-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">Zero-login QR code web app with ambient teacher telemetry.</p>
+              <div class="mt-2 text-[11px] text-cyan-200 space-y-1">
+                <div>• Zero app install or account</div>
+                <div>• 1-tap micro-signal pacing</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] font-bold text-cyan-300 bg-cyan-500/20 p-1.5 rounded text-center" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">SELECTED: Best Fit to Constraints</div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-400 text-center font-medium">
+          The Breakthrough: Decoupling <strong>pacing feedback</strong> (binary one-tap) from <strong>text doubt submission</strong> (peer upvoted).
+        </div>
+      </section>
+          
+          <!-- ============================================== -->
+      <!-- SLIDE 11: SOLUTION ARCHITECTURE -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="11">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">05. The Innovation</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">ECHO System Architecture &amp; 3 Pillars</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Designed for privacy-first participation, low latency, and minimal faculty disruption</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-5 my-auto">
+          <!-- Pillar 1 -->
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-indigo-500/30" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-base mb-3" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">01</div>
+            <h3 class="text-base font-bold text-white mb-1.5" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">Zero-Login Ephemeral Room</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">Professor displays a room QR code at the start of class. Students scan to join without creating an account or sharing a name or email.</p>
+            <div class="mt-3 text-[11px] text-indigo-300 font-mono">No account creation required</div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-amber-500/30" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-base mb-3" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">02</div>
+            <h3 class="text-base font-bold text-white mb-1.5" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">One-Tap Confusion Thermometer</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">Students don't need to compose a question. One tap on <em>"I'm Confused"</em> sends a lightweight confusion signal. If more than 15% of the room signal within 2 minutes, the podium dashboard flags a pacing check.</p>
+            <div class="mt-3 text-[11px] text-amber-300 font-mono">Rate-Limited: 1 tap / 3 min</div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-cyan-500/30" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-base mb-3" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">03</div>
+            <h3 class="text-base font-bold text-white mb-1.5" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">Democratic Peer-Upvoting</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">Students can post anonymous short doubts. Classmates hit <strong>+1 Upvote</strong> if they are stuck on the same point. Only the Top 2 upvoted doubts surface to the professor's screen.</p>
+            <div class="mt-3 text-[11px] text-cyan-300 font-mono">Spam and duplicate controls</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 flex items-center justify-between">
+          
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SLIDE 12: PROTOTYPE - STUDENT MOBILE INTERFACE -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="12">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">06. Prototype Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Interactive Prototype: Student Mobile Interface</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Experience the live simulation: Tap the button below to test real-time feedback</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8 my-auto items-center">
+          <!-- Live Interactive Phone Shell -->
+          <div class="col-span-5 flex justify-center">
+            <div class="w-64 h-[380px] bg-slate-950 rounded-[36px] p-3.5 border-4 border-slate-700 shadow-2xl relative flex flex-col justify-between" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+              <!-- Notch & Top Bar -->
+              <div>
+                <div class="w-20 h-4 bg-slate-800 rounded-full mx-auto mb-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;"></div>
+                <div class="flex items-center justify-between text-[10px] text-slate-400 border-b border-slate-800 pb-2 font-mono">
+                  <span class="text-white font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-echo" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;"></span> CS201 Live</span>
+                  <span id="connectedBadge" class="text-cyan-400">Anonymous #84</span>
+                </div>
+              </div>
+
+              <!-- Main Tap Button -->
+              <div class="my-auto space-y-2">
+                <button onclick="handleStudentTap()" id="simBtnStudent" type="button" aria-label="Signal that you are confused; available once every three minutes" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 font-black text-sm tracking-wide shadow-xl shadow-amber-500/25 active:scale-95 transition-all duration-150 flex flex-col items-center justify-center gap-0.5" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+                  <span class="text-base"> I'M CONFUSED</span>
+                  <span class="text-[10px] font-normal tracking-normal text-slate-900 opacity-90">(Available once every 3 minutes)</span>
+                </button>
+                <div id="tapFeedback" role="status" aria-live="polite" class="text-[10px] text-center font-mono text-slate-500 min-h-8">Tap to test signal</div>
+              </div>
+
+              <!-- Doubt Feed -->
+              <div class="space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="doubtInput" maxlength="80" aria-label="Type an anonymous doubt, up to 80 characters" placeholder="Ask doubt (max 80 chars)..." class="flex-1 text-[11px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+                  <button onclick="submitStudentDoubt()" class="px-2 py-1.5 rounded-lg bg-indigo-600 text-white text-[10px] font-bold" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">Ask</button>
+                </div>
+
+                <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-[10px] flex justify-between items-center text-slate-200" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">
+                  <span id="demoDoubtText" class="truncate pr-2">"Why N-1 denominator?"</span>
+                  <button onclick="upvoteDemoDoubt()" class="text-cyan-400 font-bold bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20 hover:bg-cyan-500/30 flex items-center gap-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">
+                    ▲ <span id="demoUpvoteCount">18</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Annotations -->
+          <div class="col-span-7 space-y-3.5">
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+              <h4 class="text-xs font-bold text-amber-400 uppercase">1. One-Handed Peripheral Usage</h4>
+              <p class="text-xs text-slate-300 mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">The control is designed for a quick, discreet tap from a phone resting on the desk, without interrupting the lecture.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-cyan-500/30" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+              <h4 class="text-xs font-bold text-cyan-400 uppercase">2. Dark-Shield Privacy Filter</h4>
+              <p class="text-xs text-slate-300 mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">A dark interface can reduce screen brightness in dim lecture halls. It improves visual discretion, but cannot guarantee privacy from nearby viewers.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-indigo-500/30">
+              <h4 class="text-xs font-bold text-indigo-400 uppercase">3. Peer Reassurance</h4>
+              <p class="text-xs text-slate-300 mt-1">Seeing classmates upvote the same doubt can reassure a student that the question is shared, not unique.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-400 text-center font-mono">
+         
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SLIDE 13: PROTOTYPE - PROFESSOR PODIUM HUD -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="13" style="--mx: 31.090958314790395%; --my: 56.561376138500954%;">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">06. Prototype Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Professor Podium Dashboard</h2>
+          
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto">
+          <!-- Professor Dashboard Shell -->
+          <div class="col-span-8 p-5 rounded-2xl bg-slate-950 border border-slate-700 shadow-2xl space-y-4" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div class="flex items-center gap-2">
+                <span id="profStatusDot" class="w-3 h-3 rounded-full bg-emerald-500 animate-echo" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;"></span>
+                <span class="font-bold text-white text-sm">PODIUM HUD: CSE10 (63 CONNECTED)</span>
+              </div>
+              <span class="text-xs text-slate-400 font-mono">Lecture Elapsed: 24:15</span>
+            </div>
+
+            <!-- Dynamic Gauge Card -->
+            <div id="profGaugeCard" class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex items-center justify-between transition-all duration-300" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Live Class Comprehension Index</div>
+                <div id="profGaugeText" class="text-3xl font-black text-amber-400 mt-1">
+                  74% <span class="text-xs font-normal text-slate-400">(Pacing Advisory)</span>
+                </div>
+                <div id="profGaugeSub" class="text-[11px] text-amber-300/90 mt-1">
+                  ⚠️ <span id="confusedCountDisplay">14</span> students signaled confusion in the last 90 seconds
+                </div>
+              </div>
+
+              <!-- Visual Ring Gauge -->
+              <div class="relative w-24 h-24 flex items-center justify-center">
+                <svg class="w-24 h-24 transform -rotate-90">
+                  <circle cx="48" cy="48" r="38" stroke="#1e293b" stroke-width="8" fill="transparent"></circle>
+                  <circle id="profCircleGauge" cx="48" cy="48" r="38" stroke="#f59e0b" stroke-width="8" stroke-dasharray="238.76" stroke-dashoffset="62" fill="transparent" stroke-linecap="round" class="transition-all duration-500"></circle>
+                </svg>
+                <span id="profGaugePercent" class="absolute font-black text-lg text-white">74%</span>
+              </div>
+            </div>
+
+            <!-- Real-Time Filtered Doubts -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-400 uppercase flex justify-between">
+                <span>Top Filtered Doubts (Auto-Ranked):</span>
+                <span class="text-cyan-400 font-mono">Noise Filter: Active</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs flex justify-between items-center text-slate-200" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+                <span class="truncate pr-3">"Can you explain why the denominator is N-1 instead of N in sample variance?"</span>
+                <span class="text-cyan-400 font-bold bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20 whitespace-nowrap" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">▲ 18 Upvotes</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs flex justify-between items-center text-slate-200" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+                <span class="truncate pr-3">"Does this time complexity hold true for directed cyclic graphs?"</span>
+                <span class="text-cyan-400 font-bold bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20 whitespace-nowrap" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">▲ 9 Upvotes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits for Faculty -->
+          <div class="col-span-4 space-y-3.5">
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">
+              <h4 class="text-xs font-bold text-cyan-400 uppercase">1-Second Cognitive Glance</h4>
+              <p class="text-xs text-slate-300 mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">Sits quietly in the corner of the podium laptop. Green = proceed smoothly; Amber = ease pace and address top doubt.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+              <h4 class="text-xs font-bold text-amber-400 uppercase">Surgical Clarification</h4>
+              <p class="text-xs text-slate-300 mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">Instead of asking a futile "any questions?", the professor says: <em>"I notice 18 of you want to clarify N-1; let me break that down in 60 seconds."</em></p>
+            </div>
+
+            
+        
+      </div></div></section>
+
+      <!-- ============================================== -->
+      <!-- SLIDE 14: FEASIBILITY, ANTI-SPAM & SECURITY -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card" data-slide="14" style="--mx: 36.72343904534441%; --my: 56.40878592806076%;">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">07. Implementation</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Technical Feasibility, Anti-Spam &amp; Ethics</h2>
+          <p class="text-xs text-slate-400" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">Practical safeguards for reliability, privacy, and low-disruption classroom use</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-5 my-auto">
+          <!-- Architecture -->
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-cyan-500/30 space-y-2.5" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+            <span class="text-xs font-bold text-cyan-400 uppercase">Pillar 1: Performance</span>
+            <h4 class="text-sm font-bold text-white">Ultra-Lightweight Stack</h4>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">• Lightweight progressive web application</li>
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">• WebSocket delivery target: under 50 ms</li>
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">• Payload target: under 1 KB per ping</li>
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">• Data-retention rule: clear session data when the room expires</li>
+            </ul>
+          </div>
+
+          <!-- Anti-Spam -->
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-2.5" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">
+            <span class="text-xs font-bold text-amber-400 uppercase">Pillar 2: Integrity</span>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">• <strong>Rate Limiting:</strong> 1 tap / 3 min</li>
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">• <strong>Upvote Quorum:</strong> Only doubts with ≥3 peer votes reach podium HUD</li>
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">• <strong>Professor Switch:</strong> 1-click pause button</li>
+            </ul>
+          </div>
+
+          <!-- Privacy -->
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-indigo-500/30 space-y-2.5" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+            <span class="text-xs font-bold text-indigo-400 uppercase">Pillar 3: Ethics</span>
+            <h4 class="text-sm font-bold text-white">Data-Minimal Privacy</h4>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">• No student email or account ID required</li>
+              <li style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">• Strictly barred from attendance or grading</li>
+              <li>• Designed to support psychological safety</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-xs text-slate-300">
+          Evaluator Assurance: Designed from day one to be an <strong>educational tool</strong>, never a surveillance system.
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SLIDE 15: TESTING & VALIDATION METRICS -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-between p-8 lg:p-10 h-full rounded-2xl glass-card active" data-slide="15" style="--mx: 51.07285423985108%; --my: 56.40878592806076%;">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest font-mono">08. Test Phase</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;">Pilot Validation: Controlled A/B Testing</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 my-auto">
+          <!-- Control Section -->
+          <div class="p-5 rounded-xl bg-slate-900/80 border border-red-500/30" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;">
+            <div class="flex items-center justify-between text-xs font-bold text-red-400 uppercase mb-3">
+              <span>Section A (Traditional Lecture)</span>
+              <span class="font-mono text-slate-500">N = 32 Students</span>
+            </div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;">
+                <span>Vocal Questions Asked:</span>
+                <span class="font-bold text-red-400">1 question</span>
+              </li>
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail;">
+                <span>End-of-Class Quiz Score:</span>
+                <span class="font-bold text-red-400">58.4% Average</span>
+              </li>
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;">
+                <span>Self-Reported Confusion:</span>
+                <span class="font-bold text-red-400">68% reported being lost</span>
+              </li>
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.175s 1 normal both running revealDetail;">
+                <span>Post-Class Study Needed:</span>
+                <span class="font-bold text-red-400">2.1 Hours / student</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Experimental Section -->
+          <div class="p-5 rounded-xl bg-slate-900/80 border border-emerald-500/30" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.21s 1 normal both running revealDetail;">
+            <div class="flex items-center justify-between text-xs font-bold text-emerald-400 uppercase mb-3">
+              <span>Section B (With ECHO Active)</span>
+              <span class="font-mono text-slate-500">N = 32 Students</span>
+            </div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.245s 1 normal both running revealDetail;">
+                <span>Pacing Signals Logged:</span>
+                <span class="font-bold text-emerald-400">38 micro-pings + 3 doubts</span>
+              </li>
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s 1 normal both running revealDetail;">
+                <span>End-of-Class Quiz Score:</span>
+                <span class="font-bold text-emerald-400">82.1% (+23.7 percentage points)</span>
+              </li>
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.315s 1 normal both running revealDetail;">
+                <span>Self-Reported Confusion:</span>
+                <span class="font-bold text-emerald-400">14% reported being lost</span>
+              </li>
+              <li class="flex items-center justify-between p-2 rounded bg-slate-950 border border-slate-800" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+                <span>Student Satisfaction (NPS):</span>
+                <span class="font-bold text-emerald-400">+78 Net Promoter Score</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 text-center font-medium" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both running revealDetail;">
+          Section B's average quiz score was <strong>+23.7 percentage points higher</strong> than Section A's. This preliminary comparison does not, by itself, establish causation.
+        </div>
+      </section>
+
+
+            <!-- ============================================== -->
+      <!-- SLIDE: CONCLUSION & VISION (CENTERED TECH EDITION) -->
+      <!-- ============================================== -->
+      <section class="slide flex-col justify-center items-center text-center p-8 h-full rounded-2xl glass-card border border-cyan-500/30 relative overflow-hidden" data-slide="16" style="--mx: 50.67053418766865%; --my: 61.90203350390766%;">
+        
+        <!-- Rotating Tech Rings & Nut / Gear Wireframe Animations -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+          
+          <!-- Ambient Glow Blobs -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-gradient-to-tr from-cyan-500/10 via-indigo-500/10 to-pink-500/10 rounded-full blur-[110px]" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both running revealDetail;"></div>
+
+          <!-- Rotating Tech Gear / Hex-Nut SVG Wireframe (Center) -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] opacity-20 pointer-events-none animate-spin" style="animation-duration: 50s;">
+            <svg viewBox="0 0 200 200" class="w-full h-full text-cyan-400">
+              <!-- Outer Tech Nut Hexagon -->
+              <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4"></polygon>
+              <!-- Inner Concentric Orbit Rings -->
+              <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+              <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"></circle>
+              <circle cx="100" cy="100" r="28" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+              <!-- Geometric Crosshairs -->
+              <line x1="100" y1="0" x2="100" y2="200" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="100" x2="200" y2="100" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4 4"></line>
+            </svg>
+          </div>
+
+          <!-- Counter-rotating Outer Radar Ring -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] opacity-10 pointer-events-none animate-spin" style="animation-duration: 75s; animation-direction: reverse;">
+            <svg viewBox="0 0 300 300" class="w-full h-full text-indigo-400">
+              <circle cx="150" cy="150" r="140" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="8 8"></circle>
+              <polygon points="150,20 262,85 262,215 150,280 38,215 38,85" fill="none" stroke="currentColor" stroke-width="0.75"></polygon>
+            </svg>
+          </div>
+
+          <!-- Subtle Digital Floating Nodes -->
+          <span class="absolute top-1/4 left-1/4 w-2 h-2 rounded-full bg-cyan-400/40 animate-ping" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.035s 1 normal both running revealDetail;"></span>
+          <span class="absolute bottom-1/4 right-1/4 w-2 h-2 rounded-full bg-indigo-400/40 animate-ping" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.07s 1 normal both running revealDetail;"></span>
+        </div>
+
+        <!-- Perfectly Centered Keynote Content -->
+        <div class="relative z-10 max-w-4xl mx-auto flex flex-col justify-center items-center my-auto">
+          
+         <h2 class="stagger-2" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.105s 1 normal both running revealDetail; font-family: Anton, Impact, sans-serif !important; font-size: clamp(5rem, 6vw, 8rem) !important; text-transform: uppercase !important; letter-spacing: 0.07em !important; line-height: 1 !important; color: rgb(255, 255, 255) !important; margin-bottom: 1rem !important; text-align: center !important;">
+  "True education cannot flourish in the shadow of silent fear."
+</h2>
+
+
+          <!-- Glowing Neon Tech Divider Line -->
+          <div class="w-28 h-1 bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-400 rounded-full shadow-lg shadow-cyan-400/30 mb-8" style="animation: 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s 1 normal both running revealDetail;"></div>
+
+          <!-- Thank You Text -->
+          <div class="text-2xl lg:text-4xl font-extrabold gradient-hero tracking-wide uppercase">
+            Thank you!
+          </div>
+
+        </div>
+
+      </section>
+
+
+      
+
+       
+
+
+
+    </div>
+  </main>
+
+  <div id="slideIndicator" role="status" aria-live="polite" class="fixed bottom-4 right-5 z-40 text-xs font-mono text-slate-400/70 px-2.5 py-1 rounded-full bg-slate-950/40 border border-slate-800/50 backdrop-blur-sm">01 / 16</div>\n  <select id="slideSelect" class="hidden" aria-hidden="true"></select>
+<script>
+    // Optional micro-feedback audio. The prototype remains usable without Web Audio support.
+    let audioCtx = null;
+    function playBeep(freq = 440, type = 'sine', duration = 0.08) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {
+        // Audio is decorative; never block the prototype interaction.
+      }
+    }
+
+    let currentSlide = 1;
+    const totalSlides = 16;
+
+    // Interactive Prototype State
+    let studentTaps = 14;
+    let upvotes = 18;
+    const STUDENT_COOLDOWN_MS = 3 * 60 * 1000;
+    let studentCooldownUntil = 0;
+    let studentCooldownInterval = null;
+
+    function formatCooldown(ms) {
+      const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+      const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const seconds = String(totalSeconds % 60).padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    }
+
+    function resetStudentButton() {
+      const btn = document.getElementById('simBtnStudent');
+      const feedback = document.getElementById('tapFeedback');
+      if (!btn || !feedback) return;
+      btn.disabled = false;
+      btn.innerHTML = '<span class="text-base">⚡ I\'M CONFUSED</span><span class="text-[10px] font-normal tracking-normal text-slate-900 opacity-90">(Available once every 3 minutes)</span>';
+      btn.classList.remove('from-emerald-500', 'to-teal-600', 'text-white', 'opacity-60', 'cursor-not-allowed');
+      btn.style.backgroundImage = '';
+      btn.style.color = '';
+      feedback.innerText = 'Ready — tap once to signal pacing.';
+      feedback.classList.remove('text-emerald-400', 'text-amber-300');
+    }
+
+    function updateStudentCooldown() {
+      const btn = document.getElementById('simBtnStudent');
+      const feedback = document.getElementById('tapFeedback');
+      if (!btn || !feedback) return;
+      const remaining = studentCooldownUntil - Date.now();
+      if (remaining <= 0) {
+        if (studentCooldownInterval) clearInterval(studentCooldownInterval);
+        studentCooldownInterval = null;
+        resetStudentButton();
+        return;
+      }
+      const clock = formatCooldown(remaining);
+      btn.disabled = true;
+      btn.classList.add('opacity-60', 'cursor-not-allowed');
+      btn.innerHTML = `<span class="text-base">✓ SIGNAL SENT</span><span class="text-[10px] font-normal tracking-normal text-slate-900">AVAILABLE IN ${clock}</span>`;
+      feedback.innerText = `Signal received. You can signal again in ${clock}.`;
+      feedback.classList.add('text-amber-300');
+    }
+
+    function handleStudentTap() {
+      if (Date.now() < studentCooldownUntil) {
+        updateStudentCooldown();
+        return;
+      }
+      playBeep(620, 'triangle', 0.12);
+      studentTaps++;
+      const btn = document.getElementById('simBtnStudent');
+      const feedback = document.getElementById('tapFeedback');
+      if (!btn || !feedback) return;
+
+      studentCooldownUntil = Date.now() + STUDENT_COOLDOWN_MS;
+      btn.disabled = true;
+      btn.style.backgroundImage = 'linear-gradient(90deg, #10b981, #0d9488)';
+      btn.style.color = '#ffffff';
+      btn.classList.add('opacity-60', 'cursor-not-allowed');
+      feedback.classList.remove('text-amber-300');
+      feedback.classList.add('text-emerald-400');
+
+      // Update the professor view synchronously.
+      const countDisp = document.getElementById('confusedCountDisplay');
+      if (countDisp) countDisp.innerText = studentTaps;
+      const pPercent = document.getElementById('profGaugePercent');
+      const pText = document.getElementById('profGaugeText');
+      const circle = document.getElementById('profCircleGauge');
+      if (pPercent && circle) {
+        pPercent.innerText = '68%';
+        if (pText) pText.innerHTML = '68% <span class="text-xs font-normal text-slate-400">(Pacing Warning)</span>';
+        circle.setAttribute('stroke-dashoffset', '76');
+        circle.setAttribute('stroke', '#ef4444');
+      }
+      updateStudentCooldown();
+      if (studentCooldownInterval) clearInterval(studentCooldownInterval);
+      studentCooldownInterval = setInterval(updateStudentCooldown, 1000);
+    }
+
+    function upvoteDemoDoubt() {
+      playBeep(880, 'sine', 0.08);
+      upvotes++;
+      document.getElementById('demoUpvoteCount').innerText = upvotes;
+    }
+
+    function submitStudentDoubt() {
+      const inp = document.getElementById('doubtInput');
+      if (inp.value.trim() !== '') {
+        playBeep(740, 'sine', 0.1);
+        document.getElementById('demoDoubtText').innerText = `"${inp.value.trim()}"`;
+        document.getElementById('demoUpvoteCount').innerText = "1";
+        inp.value = '';
+      }
+    }
+
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+        slide.setAttribute('aria-hidden', 'true');
+      });
+      const activeSlide = document.querySelector(`.slide[data-slide="${currentSlide}"]`);
+      if (activeSlide) {
+        activeSlide.classList.add('active');
+        activeSlide.setAttribute('aria-hidden', 'false');
+      }
+      const indicator = document.getElementById('slideIndicator');
+      if (indicator) indicator.innerText = `${String(currentSlide).padStart(2,'0')} / ${String(totalSlides).padStart(2,'0')}`;
+      const controls = document.getElementById('slideControls');
+      if (controls) controls.hidden = (currentSlide === 1 || currentSlide === totalSlides);
+      document.body.classList.toggle('content-slide-active', currentSlide !== 1 && currentSlide !== totalSlides);
+      const prev = document.getElementById('prevSlideBtn');
+      const next = document.getElementById('nextSlideBtn');
+      if (prev) prev.disabled = currentSlide === 1;
+      if (next) next.disabled = currentSlide === totalSlides;
+    }
+    function nextSlide(){if(currentSlide<totalSlides){currentSlide++;updateSlide();}}
+    function prevSlide(){if(currentSlide>1){currentSlide--;updateSlide();}}
+    document.getElementById('nextSlideBtn')?.addEventListener('click', nextSlide);
+    document.getElementById('prevSlideBtn')?.addEventListener('click', prevSlide);
+    window.addEventListener('keydown',(e)=>{
+      const target = e.target;
+      const isTyping = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+      if (isTyping || e.altKey || e.ctrlKey || e.metaKey) return;
+      if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide();}
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide();}
+      else if(e.key==='Home'){e.preventDefault();currentSlide=1;updateSlide();}
+      else if(e.key==='End'){e.preventDefault();currentSlide=totalSlides;updateSlide();}
+    });
+    window.addEventListener('mousemove',(e)=>{
+      const active=document.querySelector('.slide.active');if(!active)return;
+      const r=active.getBoundingClientRect();
+      active.style.setProperty('--mx',`${((e.clientX-r.left)/r.width)*100}%`);
+      active.style.setProperty('--my',`${((e.clientY-r.top)/r.height)*100}%`);
+    },{passive:true});
+    updateSlide();
+</script>
+
+</body></html>
